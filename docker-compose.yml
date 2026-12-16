@@ -1,0 +1,19 @@
+services:
+  gateway:
+    build: ./src/Gateway
+    ports:
+      - "5080:8080"
+    depends_on:
+      - store
+      - analyze
+  store:
+    build: ./src/Store
+    volumes:
+      - artifacts:/app/data
+  analyze:
+    build: ./src/Analyze
+    volumes:
+      - reports:/app/data
+volumes:
+  artifacts:
+  reports:
